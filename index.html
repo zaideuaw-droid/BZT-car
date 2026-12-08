@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>سباق الطوموبيلات - 10 سيارات</title>
+    <title>سباق الطوموبيلات - أصوات واقعية</title>
     <style>
         * {
             box-sizing: border-box;
@@ -14,13 +15,12 @@
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
         body {
-            background-color: #111;
+            background-color: #0d0d12;
             color: #fff;
             overflow: hidden;
             display: flex;
-            flex-direction: column;
-            align-items: center;
             justify-content: center;
+            align-items: center;
             height: 100vh;
         }
         #gameContainer {
@@ -28,20 +28,19 @@
             width: 100%;
             max-width: 500px;
             height: 100vh;
-            background: #222;
+            background: #1a1a24;
             overflow: hidden;
-            box-shadow: 0 0 25px rgba(0,0,0,0.8);
+            box-shadow: 0 0 30px rgba(0,0,0,0.9);
         }
         canvas {
             display: block;
             width: 100%;
             height: 100%;
         }
-        /* الشاشات */
         .overlay {
             position: absolute;
             top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(15, 15, 20, 0.94);
+            background: rgba(12, 12, 18, 0.95);
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -50,20 +49,18 @@
             z-index: 10;
         }
         .hidden { display: none !important; }
-        
         h1 {
-            font-size: 26px;
+            font-size: 24px;
             color: #ff3b30;
             text-align: center;
-            margin-bottom: 5px;
             text-shadow: 0 2px 10px rgba(255,59,48,0.5);
         }
         .subtitle {
-            font-size: 14px;
+            font-size: 13px;
             color: #aaa;
-            margin-bottom: 10px;
+            text-align: center;
+            margin-top: 4px;
         }
-        /* قائمة الطوموبيلات */
         #carList {
             width: 100%;
             flex: 1;
@@ -71,11 +68,11 @@
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
-            padding: 5px;
+            padding: 10px 5px;
         }
         .car-card {
-            background: #1e1e26;
-            border: 2px solid #333;
+            background: #1c1c28;
+            border: 2px solid #2e2e3e;
             border-radius: 12px;
             padding: 10px;
             text-align: center;
@@ -84,94 +81,65 @@
         }
         .car-card.selected {
             border-color: #ff3b30;
-            background: #2c1e22;
+            background: #2d1b22;
             transform: scale(1.03);
         }
         .car-preview {
-            width: 30px;
-            height: 50px;
-            margin: 0 auto 8px;
+            width: 28px;
+            height: 48px;
+            margin: 0 auto 6px;
             border-radius: 6px;
             border: 2px solid #fff;
         }
-        .car-name {
-            font-weight: bold;
-            font-size: 14px;
-            margin-bottom: 4px;
-        }
-        .car-spec {
-            font-size: 11px;
-            color: #bbb;
-        }
-        /* الأزرار */
+        .car-name { font-weight: bold; font-size: 14px; }
+        .car-spec { font-size: 11px; color: #bbb; margin-top: 3px; }
         .btn {
             width: 100%;
-            padding: 15px;
+            padding: 14px;
             border: none;
             border-radius: 12px;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             cursor: pointer;
-            margin-top: 10px;
-            transition: 0.2s;
+            margin-top: 8px;
         }
         .btn-start {
             background: linear-gradient(45deg, #ff3b30, #ff9500);
             color: #fff;
-            box-shadow: 0 4px 15px rgba(255, 59, 48, 0.4);
         }
-        .btn-sound {
-            background: #28a745;
+        .btn-rev {
+            background: #2563eb;
             color: #fff;
             padding: 10px;
-            font-size: 15px;
+            font-size: 14px;
         }
-        .btn-sound.muted {
-            background: #555;
-        }
-        /* شريط المعلومات فاللعب */
         #hud {
             position: absolute;
-            top: 10px; left: 10px; right: 10px;
+            top: 12px; left: 12px; right: 12px;
             display: flex;
             justify-content: space-between;
-            align-items: center;
             z-index: 5;
             pointer-events: none;
         }
         .hud-box {
-            background: rgba(0, 0, 0, 0.7);
+            background: rgba(0, 0, 0, 0.75);
             padding: 8px 12px;
             border-radius: 8px;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
             border: 1px solid #444;
         }
-        #soundToggleGame {
-            pointer-events: auto;
-            background: #28a745;
-            color: white;
-            border: none;
-            padding: 8px 12px;
-            border-radius: 8px;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        /* أزرار التحكم باللمس */
         #controls {
             position: absolute;
-            bottom: 15px; left: 10px; right: 10px;
+            bottom: 18px; left: 12px; right: 12px;
             display: flex;
             justify-content: space-between;
             z-index: 5;
         }
-        .ctrl-group {
-            display: flex;
-            gap: 10px;
-        }
+        .ctrl-group { display: flex; gap: 12px; }
         .ctrl-btn {
-            width: 60px;
-            height: 60px;
+            width: 62px;
+            height: 62px;
             background: rgba(255, 255, 255, 0.15);
             border: 2px solid rgba(255, 255, 255, 0.4);
             border-radius: 50%;
@@ -182,9 +150,7 @@
             justify-content: center;
             touch-action: manipulation;
         }
-        .ctrl-btn:active {
-            background: rgba(255, 59, 48, 0.6);
-        }
+        .ctrl-btn:active { background: rgba(255, 59, 48, 0.6); }
         .btn-nitro { border-color: #00d2ff; color: #00d2ff; }
         .btn-horn { border-color: #ffcc00; color: #ffcc00; font-size: 18px; }
     </style>
@@ -194,14 +160,11 @@
 <div id="gameContainer">
     <canvas id="gameCanvas"></canvas>
 
-    <!-- شريط المعلومات أثناء السباق -->
     <div id="hud" class="hidden">
         <div class="hud-box">السكور: <span id="scoreVal">0</span></div>
-        <div class="hud-box">السرعة: <span id="speedVal">0</span> km/h</div>
-        <button id="soundToggleGame">🔊 الصوت</button>
+        <div class="hud-box">RPM: <span id="rpmVal">1000</span> | <span id="speedVal">0</span> km/h</div>
     </div>
 
-    <!-- أزرار التحكم للهاتف -->
     <div id="controls" class="hidden">
         <div class="ctrl-group">
             <button class="ctrl-btn" id="btnRight">➡️</button>
@@ -213,12 +176,12 @@
         </div>
     </div>
 
-    <!-- شاشة الكراج (اختيار الطوموبيل) -->
+    <!-- الكراج -->
     <div id="garageScreen" class="overlay">
         <div>
-            <h1>🏎️ كراج الطوموبيلات</h1>
-            <p class="subtitle">اختار طوموبيلتك وسمع صوت الموطور</p>
-            <button id="testSoundBtn" class="btn btn-sound">🔊 اضغط هنا لتفعيل وتجربة الصوت</button>
+            <h1>🏎️ كراج السباق الواقعي</h1>
+            <p class="subtitle">كليكي على الطوموبيل باش تسمع صوت الموطور والتيربو ديالها</p>
+            <button id="revBtn" class="btn btn-rev">🔥 كسيري فالمكان (سمع الصوت)</button>
         </div>
 
         <div id="carList"></div>
@@ -226,41 +189,51 @@
         <button id="startBtn" class="btn btn-start">بدا السباق 🚀</button>
     </div>
 
-    <!-- شاشة الخسارة -->
-    <div id="gameOverScreen" class="overlay hidden" style="justify-content: center; gap: 20px;">
+    <!-- الخسارة -->
+    <div id="gameOverScreen" class="overlay hidden" style="justify-content: center; gap: 18px;">
         <h1>💥 درتي كسيدة!</h1>
-        <p style="font-size: 20px;">السكور ديالك: <strong id="finalScore" style="color: #ffcc00;">0</strong></p>
+        <p style="font-size: 20px;">السكور: <strong id="finalScore" style="color: #ffcc00;">0</strong></p>
         <button id="restartBtn" class="btn btn-start">عاود اللعب 🔄</button>
         <button id="backGarageBtn" class="btn" style="background: #333; color: #fff;">رجع للكراج 🏠</button>
     </div>
 </div>
 
 <script>
-// ================= 1. قاعدة بيانات 10 طوموبيلات =================
+// ================= 1. بيانات 10 طوموبيلات مع خصائص الصوت الفيزيائي =================
+// ملاحظة: إذا حطيتي ملفات MP3 فـ GitHub بنفس السمية (مثلا golf4.mp3) غادي يخدمو نيشان!
 const CARS = [
-    { id: 0, name: "Golf 4 TDI", color: "#4a90e2", speed: 9, handling: 6, baseFreq: 45, wave: "sawtooth", desc: "مازوط تيربو • صوت غليظ" },
-    { id: 1, name: "Clio 4 RS", color: "#f5a623", speed: 10, handling: 8, baseFreq: 60, wave: "triangle", desc: "خفيفة وسريعة فالفيراج" },
-    { id: 2, name: "Skyline R34", color: "#0055ff", speed: 12, handling: 8, baseFreq: 68, wave: "sawtooth", desc: "6 سيلندر + تيربو" },
-    { id: 3, name: "BMW M4", color: "#38b000", speed: 13, handling: 8, baseFreq: 65, wave: "square", desc: "موطور V6 رياضي" },
-    { id: 4, name: "Mercedes C63", color: "#8e9aaf", speed: 13, handling: 7, baseFreq: 48, wave: "sawtooth", desc: "وحش V8 بصوت مرعب" },
-    { id: 5, name: "Supra MK4", color: "#ff5400", speed: 14, handling: 7, baseFreq: 72, wave: "sawtooth", desc: "2JZ تيربو خارق" },
-    { id: 6, name: "Audi RS6", color: "#2b2d42", speed: 14, handling: 9, baseFreq: 55, wave: "square", desc: "ثبات خيالي وسرعة" },
-    { id: 7, name: "Mustang GT", color: "#d90429", speed: 14, handling: 6, baseFreq: 42, wave: "sawtooth", desc: "موسكل أمريكي V8" },
-    { id: 8, name: "Lamborghini", color: "#ffbe0b", speed: 16, handling: 9, baseFreq: 85, wave: "sawtooth", desc: "V10 صوت حاد ومجهد" },
-    { id: 9, name: "Bugatti Chiron", color: "#00b4d8", speed: 18, handling: 9, baseFreq: 95, wave: "square", desc: "W16 أسرع طوموبيل" }
+    { id: 0, name: "Golf 4 TDI", file: "golf4.mp3", color: "#3b82f6", speed: 9, handling: 6, cylinders: 4, idleRpm: 32, maxRpm: 110, turbo: true, growl: 180, desc: "مازوط تيربو + صفير" },
+    { id: 1, name: "Clio 4 RS", file: "clio4.mp3", color: "#f59e0b", speed: 10, handling: 8, cylinders: 4, idleRpm: 42, maxRpm: 145, turbo: true, growl: 260, desc: "سبور خفيف وطرطق" },
+    { id: 2, name: "Skyline R34", file: "r34.mp3", color: "#1d4ed8", speed: 12, handling: 8, cylinders: 6, idleRpm: 48, maxRpm: 175, turbo: true, growl: 320, desc: "RB26 تيربو وحشي" },
+    { id: 3, name: "BMW M4", file: "m4.mp3", color: "#10b981", speed: 13, handling: 8, cylinders: 6, idleRpm: 45, maxRpm: 165, turbo: true, growl: 290, desc: "6 سيلندر رياضي" },
+    { id: 4, name: "Mercedes C63", file: "c63.mp3", color: "#9ca3af", speed: 13, handling: 7, cylinders: 8, idleRpm: 35, maxRpm: 135, turbo: false, growl: 210, desc: "رعد V8 حقيقي" },
+    { id: 5, name: "Supra MK4", file: "supra.mp3", color: "#ea580c", speed: 14, handling: 7, cylinders: 6, idleRpm: 50, maxRpm: 185, turbo: true, growl: 350, desc: "2JZ + تيربو كبير" },
+    { id: 6, name: "Audi RS6", file: "rs6.mp3", color: "#374151", speed: 14, handling: 9, cylinders: 8, idleRpm: 38, maxRpm: 150, turbo: true, growl: 240, desc: "V8 Bi-Turbo" },
+    { id: 7, name: "Mustang GT", file: "mustang.mp3", color: "#dc2626", speed: 14, handling: 6, cylinders: 8, idleRpm: 30, maxRpm: 125, turbo: false, growl: 190, desc: "موسكل V8 غليظ" },
+    { id: 8, name: "Lamborghini", file: "lambo.mp3", color: "#eab308", speed: 16, handling: 9, cylinders: 10, idleRpm: 65, maxRpm: 230, turbo: false, growl: 450, desc: "V10 صراخ خارق" },
+    { id: 9, name: "Bugatti Chiron", file: "bugatti.mp3", color: "#06b6d4", speed: 18, handling: 9, cylinders: 16, idleRpm: 60, maxRpm: 220, turbo: true, growl: 420, desc: "W16 أربع تيربوات" }
 ];
 
 let selectedCarIndex = 0;
 
-// ================= 2. محرك الصوت (Web Audio API) =================
-class SoundEngine {
+// ================= 2. محرك الصوت الفيزيائي الواقعي (بلا تززز!) =================
+class RealisticCarAudio {
     constructor() {
         this.ctx = null;
-        this.isEnabled = false;
-        this.engineOsc = null;
-        this.engineSubOsc = null;
-        this.engineGain = null;
-        this.filter = null;
+        this.isRunning = false;
+        this.mp3Audio = null;
+        this.useMp3 = false;
+        
+        // عقد الصوت الفيزيائي
+        this.masterGain = null;
+        this.pulseOsc = null;
+        this.subOsc = null;
+        this.noiseNode = null;
+        this.noiseGain = null;
+        this.exhaustFilter = null;
+        this.turboGain = null;
+        this.turboFilter = null;
+        this.distortion = null;
     }
 
     init() {
@@ -271,129 +244,253 @@ class SoundEngine {
         if (this.ctx.state === 'suspended') {
             this.ctx.resume();
         }
-        this.isEnabled = true;
     }
 
-    startEngine(car) {
-        if (!this.isEnabled) return;
-        this.stopEngine();
-
-        this.engineOsc = this.ctx.createOscillator();
-        this.engineSubOsc = this.ctx.createOscillator();
-        this.engineGain = this.ctx.createGain();
-        this.filter = this.ctx.createBiquadFilter();
-
-        this.engineOsc.type = car.wave;
-        this.engineOsc.frequency.value = car.baseFreq;
-
-        this.engineSubOsc.type = 'sine';
-        this.engineSubOsc.frequency.value = car.baseFreq / 2;
-
-        this.filter.type = 'lowpass';
-        this.filter.frequency.value = 350;
-
-        this.engineGain.gain.value = 0.18;
-
-        this.engineOsc.connect(this.filter);
-        this.engineSubOsc.connect(this.filter);
-        this.filter.connect(this.engineGain);
-        this.engineGain.connect(this.ctx.destination);
-
-        this.engineOsc.start();
-        this.engineSubOsc.start();
-    }
-
-    updateEngine(speedRatio, isNitro, car) {
-        if (!this.isEnabled || !this.engineOsc) return;
-        const now = this.ctx.currentTime;
-        // محاكاة تبديل الفيتيس (Gears) باش الصوت يكون واقعي
-        const gearProgress = (speedRatio * 4) % 1;
-        const pitchMultiplier = 1 + (speedRatio * 1.6) + (gearProgress * 0.4) + (isNitro ? 0.6 : 0);
-        
-        const targetFreq = car.baseFreq * pitchMultiplier;
-        this.engineOsc.frequency.setTargetAtTime(targetFreq, now, 0.05);
-        this.engineSubOsc.frequency.setTargetAtTime(targetFreq / 2, now, 0.05);
-        this.filter.frequency.setTargetAtTime(isNitro ? 900 : 300 + (speedRatio * 400), now, 0.05);
-    }
-
-    stopEngine() {
-        if (this.engineOsc) {
-            try {
-                this.engineOsc.stop();
-                this.engineSubOsc.stop();
-                this.engineOsc.disconnect();
-                this.engineSubOsc.disconnect();
-            } catch (e) {}
-            this.engineOsc = null;
+    // دالة كتعطي التخشيشة ديال الشاكمة (Exhaust Distortion)
+    makeDistortionCurve(amount) {
+        const k = amount;
+        const n_samples = 44100;
+        const curve = new Float32Array(n_samples);
+        for (let i = 0; i < n_samples; ++i) {
+            const x = (i * 2) / n_samples - 1;
+            curve[i] = ((3 + k) * x * 20 * (Math.PI / 180)) / (Math.PI + k * Math.abs(x));
         }
+        return curve;
     }
 
-    revPreview(car) {
-        this.init();
-        const osc = this.ctx.createOscillator();
-        const gain = this.ctx.createGain();
-        osc.type = car.wave;
-        osc.frequency.setValueAtTime(car.baseFreq, this.ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(car.baseFreq * 2.8, this.ctx.currentTime + 0.25);
-        osc.frequency.exponentialRampToValueAtTime(car.baseFreq, this.ctx.currentTime + 0.6);
-
-        gain.gain.setValueAtTime(0.2, this.ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.01, this.ctx.currentTime + 0.6);
-
-        osc.connect(gain);
-        gain.connect(this.ctx.destination);
-        osc.start();
-        osc.stop(this.ctx.currentTime + 0.6);
-    }
-
-    playHorn() {
-        if (!this.isEnabled) return;
-        const now = this.ctx.currentTime;
-        [400, 500].forEach(freq => {
-            const osc = this.ctx.createOscillator();
-            const gain = this.ctx.createGain();
-            osc.type = 'sawtooth';
-            osc.frequency.setValueAtTime(freq, now);
-            gain.gain.setValueAtTime(0.15, now);
-            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
-            osc.connect(gain);
-            gain.connect(this.ctx.destination);
-            osc.start(now);
-            osc.stop(now + 0.35);
-        });
-    }
-
-    playCrash() {
-        if (!this.isEnabled) return;
-        const now = this.ctx.currentTime;
-        const bufferSize = this.ctx.sampleRate * 0.5;
+    // توليد ضوضاء احتراق الموطور وتصفيرة التيربو
+    createNoiseBuffer() {
+        const bufferSize = this.ctx.sampleRate * 2;
         const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
         const data = buffer.getChannelData(0);
         for (let i = 0; i < bufferSize; i++) {
             data[i] = Math.random() * 2 - 1;
         }
+        return buffer;
+    }
+
+    startEngine(car) {
+        this.init();
+        this.stopEngine();
+
+        // 1. كيجرب واش كاين ملف MP3 حقيقي مرفوع فـ GitHub
+        const testAudio = new Audio(car.file);
+        testAudio.loop = true;
+        testAudio.play().then(() => {
+            this.useMp3 = true;
+            this.mp3Audio = testAudio;
+            this.isRunning = true;
+        }).catch(() => {
+            // 2. إذا ماكانش MP3، كيخدم المحرك الفيزيائي الواقعي
+            this.useMp3 = false;
+            this.startProceduralEngine(car);
+        });
+    }
+
+    startProceduralEngine(car) {
+        const now = this.ctx.currentTime;
+        this.masterGain = this.ctx.createGain();
+        this.masterGain.gain.setValueAtTime(0.28, now);
+        this.masterGain.connect(this.ctx.destination);
+
+        // فلتر الشاكمة (كيحيد الصوت الإلكتروني الحاد وكيخلي غير الهدير)
+        this.exhaustFilter = this.ctx.createBiquadFilter();
+        this.exhaustFilter.type = 'lowpass';
+        this.exhaustFilter.frequency.setValueAtTime(car.growl, now);
+        this.exhaustFilter.Q.setValueAtTime(3.5, now);
+
+        // تشويه خفيف ديال الموطور (Growl)
+        this.distortion = this.ctx.createWaveShaper();
+        this.distortion.curve = this.makeDistortionCurve(35);
+
+        // نبضات السيلندرات (Cylinders Firing)
+        this.pulseOsc = this.ctx.createOscillator();
+        this.pulseOsc.type = 'sawtooth';
+        this.pulseOsc.frequency.setValueAtTime(car.idleRpm, now);
+
+        // صوت الباص العميق ديال الموطور
+        this.subOsc = this.ctx.createOscillator();
+        this.subOsc.type = 'triangle';
+        this.subOsc.frequency.setValueAtTime(car.idleRpm * 0.5, now);
+
+        // ضوضاء الهواء والاحتراق
+        const noiseBuffer = this.createNoiseBuffer();
+        this.noiseNode = this.ctx.createBufferSource();
+        this.noiseNode.buffer = noiseBuffer;
+        this.noiseNode.loop = true;
+
+        this.noiseGain = this.ctx.createGain();
+        this.noiseGain.gain.setValueAtTime(0.15, now);
+
+        // ربط الموطور بالفلتر
+        this.pulseOsc.connect(this.distortion);
+        this.subOsc.connect(this.distortion);
+        this.noiseNode.connect(this.noiseGain);
+        this.noiseGain.connect(this.distortion);
+
+        this.distortion.connect(this.exhaustFilter);
+        this.exhaustFilter.connect(this.masterGain);
+
+        // صوت صفير التيربو (Turbo Whine)
+        if (car.turbo) {
+            this.turboFilter = this.ctx.createBiquadFilter();
+            this.turboFilter.type = 'bandpass';
+            this.turboFilter.frequency.setValueAtTime(2200, now);
+            this.turboFilter.Q.setValueAtTime(18, now);
+
+            this.turboGain = this.ctx.createGain();
+            this.turboGain.gain.setValueAtTime(0.01, now);
+
+            this.noiseNode.connect(this.turboFilter);
+            this.turboFilter.connect(this.turboGain);
+            this.turboGain.connect(this.masterGain);
+        }
+
+        this.pulseOsc.start(now);
+        this.subOsc.start(now);
+        this.noiseNode.start(now);
+        this.isRunning = true;
+    }
+
+    updateRPM(speedRatio, isNitro, car) {
+        if (!this.isRunning) return;
+
+        if (this.useMp3 && this.mp3Audio) {
+            this.mp3Audio.playbackRate = 0.8 + (speedRatio * 0.9) + (isNitro ? 0.3 : 0);
+            return;
+        }
+
+        if (!this.pulseOsc) return;
+        const now = this.ctx.currentTime;
+
+        // محاكاة تبديل الفيتيس (5 فيتيسات)
+        const gear = Math.min(5, Math.floor(speedRatio * 5) + 1);
+        const gearRatio = ((speedRatio * 5) % 1);
+        const rpmFactor = isNitro ? 1.0 : (0.35 + gearRatio * 0.65);
+
+        const currentFreq = car.idleRpm + (car.maxRpm - car.idleRpm) * rpmFactor;
+        
+        // اهتزاز خفيف كيخلي الصوت يبان ميكانيكي ماشي إلكتروني
+        const flutter = Math.sin(now * 45) * 1.5;
+
+        this.pulseOsc.frequency.setTargetAtTime(currentFreq + flutter, now, 0.04);
+        this.subOsc.frequency.setTargetAtTime((currentFreq * 0.5) + flutter, now, 0.04);
+        
+        // فتح الشاكمة مع السرعة
+        const targetFilter = car.growl + (rpmFactor * 450) + (isNitro ? 300 : 0);
+        this.exhaustFilter.frequency.setTargetAtTime(targetFilter, now, 0.05);
+        this.noiseGain.gain.setTargetAtTime(0.12 + (rpmFactor * 0.25), now, 0.05);
+
+        // صوت التيربو كيطلع مع الكسيراتور
+        if (car.turbo && this.turboGain) {
+            const turboVol = isNitro ? 0.25 : (rpmFactor * 0.08);
+            const turboFreq = 2000 + (rpmFactor * 2800);
+            this.turboGain.gain.setTargetAtTime(turboVol, now, 0.06);
+            this.turboFilter.frequency.setTargetAtTime(turboFreq, now, 0.06);
+        }
+    }
+
+    // صوت عطسة التيربو ملي كتحيد يدك على النيترو (Blow-Off Valve)
+    playTurboBlowOff() {
+        if (!this.ctx || !CARS[selectedCarIndex].turbo) return;
+        const now = this.ctx.currentTime;
         const noise = this.ctx.createBufferSource();
-        noise.buffer = buffer;
+        noise.buffer = this.createNoiseBuffer();
 
         const filter = this.ctx.createBiquadFilter();
-        filter.type = 'lowpass';
-        filter.frequency.setValueAtTime(800, now);
-        filter.frequency.exponentialRampToValueAtTime(100, now + 0.5);
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(3500, now);
+        filter.frequency.exponentialRampToValueAtTime(1200, now + 0.35);
+        filter.Q.setValueAtTime(8, now);
 
         const gain = this.ctx.createGain();
-        gain.gain.setValueAtTime(0.4, now);
-        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.5);
+        gain.gain.setValueAtTime(0.25, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.35);
 
         noise.connect(filter);
         filter.connect(gain);
         gain.connect(this.ctx.destination);
+
         noise.start(now);
+        noise.stop(now + 0.35);
+    }
+
+    // تجربة الكسيراتور فالكراج
+    revInGarage(car) {
+        this.startEngine(car);
+        let progress = 0;
+        const interval = setInterval(() => {
+            progress += 0.08;
+            if (progress <= 1) {
+                this.updateRPM(progress, true, car);
+            } else if (progress <= 1.8) {
+                if (progress > 1.0 && progress < 1.1) this.playTurboBlowOff();
+                this.updateRPM(Math.max(0, 1.8 - progress), false, car);
+            } else {
+                clearInterval(interval);
+                if (!gameRunning) this.stopEngine();
+            }
+        }, 40);
+    }
+
+    stopEngine() {
+        this.isRunning = false;
+        if (this.mp3Audio) {
+            this.mp3Audio.pause();
+            this.mp3Audio = null;
+        }
+        try {
+            if (this.pulseOsc) { this.pulseOsc.stop(); this.pulseOsc.disconnect(); }
+            if (this.subOsc) { this.subOsc.stop(); this.subOsc.disconnect(); }
+            if (this.noiseNode) { this.noiseNode.stop(); this.noiseNode.disconnect(); }
+        } catch (e) {}
+        this.pulseOsc = null;
+    }
+
+    playHorn() {
+        this.init();
+        const now = this.ctx.currentTime;
+        [380, 475].forEach(freq => {
+            const osc = this.ctx.createOscillator();
+            const filter = this.ctx.createBiquadFilter();
+            const gain = this.ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(1200, now);
+            gain.gain.setValueAtTime(0.15, now);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + 0.3);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(this.ctx.destination);
+            osc.start(now);
+            osc.stop(now + 0.3);
+        });
+    }
+
+    playCrash() {
+        this.init();
+        const now = this.ctx.currentTime;
+        const noise = this.ctx.createBufferSource();
+        noise.buffer = this.createNoiseBuffer();
+        const filter = this.ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(600, now);
+        filter.frequency.exponentialRampToValueAtTime(60, now + 0.6);
+        const gain = this.ctx.createGain();
+        gain.gain.setValueAtTime(0.5, now);
+        gain.gain.exponentialRampToValueAtTime(0.01, now + 0.6);
+        noise.connect(filter);
+        filter.connect(gain);
+        gain.connect(this.ctx.destination);
+        noise.start(now);
+        noise.stop(now + 0.6);
     }
 }
 
-const sound = new SoundEngine();
+const audio = new RealisticCarAudio();
 
-// ================= 3. إعداد واجهة الكراج =================
+// ================= 3. واجهة الكراج =================
 const carListEl = document.getElementById('carList');
 CARS.forEach((car, index) => {
     const card = document.createElement('div');
@@ -402,50 +499,22 @@ CARS.forEach((car, index) => {
         <div class="car-preview" style="background: ${car.color};"></div>
         <div class="car-name">${car.name}</div>
         <div class="car-spec">${car.desc}</div>
-        <div class="car-spec" style="color:#ffcc00; margin-top:4px;">السرعة: ${car.speed * 20} km/h</div>
+        <div class="car-spec" style="color:#ffcc00;">${car.speed * 20} km/h</div>
     `;
     card.onclick = () => {
         document.querySelectorAll('.car-card').forEach(c => c.classList.remove('selected'));
         card.classList.add('selected');
         selectedCarIndex = index;
-        sound.revPreview(car); // كيطلق صوت الموطور ملي كتختار الطوموبيل
-        updateSoundBtnUI();
+        audio.revInGarage(car);
     };
     carListEl.appendChild(card);
 });
 
-const testSoundBtn = document.getElementById('testSoundBtn');
-const soundToggleGame = document.getElementById('soundToggleGame');
-
-function updateSoundBtnUI() {
-    if (sound.isEnabled) {
-        testSoundBtn.textContent = "🔊 الصوت خدام! (كليكي على شي طوموبيل باش تسمعها)";
-        testSoundBtn.classList.remove('muted');
-        soundToggleGame.textContent = "🔊 الصوت";
-    } else {
-        testSoundBtn.textContent = "🔇 الصوت مطفي - اضغط للتشغيل";
-        testSoundBtn.classList.add('muted');
-        soundToggleGame.textContent = "🔇 صامت";
-    }
-}
-
-testSoundBtn.onclick = () => {
-    sound.revPreview(CARS[selectedCarIndex]);
-    updateSoundBtnUI();
+document.getElementById('revBtn').onclick = () => {
+    audio.revInGarage(CARS[selectedCarIndex]);
 };
 
-soundToggleGame.onclick = () => {
-    if (sound.isEnabled) {
-        sound.isEnabled = false;
-        sound.stopEngine();
-    } else {
-        sound.init();
-        sound.startEngine(CARS[selectedCarIndex]);
-    }
-    updateSoundBtnUI();
-};
-
-// ================= 4. منطق اللعبة والرسومات =================
+// ================= 4. منطق اللعبة =================
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
 
@@ -455,13 +524,7 @@ let roadOffset = 0;
 let enemies = [];
 let keys = { left: false, right: false, nitro: false };
 
-const player = {
-    x: 0,
-    y: 0,
-    width: 44,
-    height: 80,
-    speed: 0
-};
+const player = { x: 0, y: 0, width: 44, height: 80 };
 
 function resizeCanvas() {
     const container = document.getElementById('gameContainer');
@@ -472,10 +535,7 @@ window.addEventListener('resize', resizeCanvas);
 resizeCanvas();
 
 function startGame() {
-    sound.init();
-    updateSoundBtnUI();
     const car = CARS[selectedCarIndex];
-    
     document.getElementById('garageScreen').classList.add('hidden');
     document.getElementById('gameOverScreen').classList.add('hidden');
     document.getElementById('hud').classList.remove('hidden');
@@ -483,20 +543,18 @@ function startGame() {
 
     player.x = canvas.width / 2 - player.width / 2;
     player.y = canvas.height - 160;
-    player.speed = car.speed;
-    
     score = 0;
     enemies = [];
     gameRunning = true;
 
-    sound.startEngine(car);
+    audio.startEngine(car);
     requestAnimationFrame(gameLoop);
 }
 
 function gameOver() {
     gameRunning = false;
-    sound.stopEngine();
-    sound.playCrash();
+    audio.stopEngine();
+    audio.playCrash();
     
     document.getElementById('hud').classList.add('hidden');
     document.getElementById('controls').classList.add('hidden');
@@ -504,35 +562,29 @@ function gameOver() {
     document.getElementById('finalScore').textContent = Math.floor(score);
 }
 
-// رسم طوموبيل بتفاصيل زوينة
 function drawCar(x, y, w, h, color, isPlayer = false) {
     ctx.save();
-    // الظل
-    ctx.fillStyle = "rgba(0,0,0,0.4)";
+    ctx.fillStyle = "rgba(0,0,0,0.45)";
     ctx.fillRect(x + 4, y + 4, w, h);
 
-    // الهيكل
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.roundRect(x, y, w, h, 8);
     ctx.fill();
 
-    // الزاج الأمامي والخلفي
-    ctx.fillStyle = "#1a1a2e";
+    ctx.fillStyle = "#111827";
     ctx.fillRect(x + 6, y + 15, w - 12, 16);
     ctx.fillRect(x + 6, y + h - 25, w - 12, 12);
 
-    // الأضواء
-    ctx.fillStyle = isPlayer ? "#fff" : "#ffeb3b";
+    ctx.fillStyle = isPlayer ? "#fff" : "#fde047";
     ctx.fillRect(x + 5, y + 2, 8, 4);
     ctx.fillRect(x + w - 13, y + 2, 8, 4);
 
-    // نار النيترو
     if (isPlayer && keys.nitro) {
-        ctx.fillStyle = "#00d2ff";
+        ctx.fillStyle = "#38bdf8";
         ctx.beginPath();
         ctx.moveTo(x + 12, y + h);
-        ctx.lineTo(x + w / 2, y + h + 25 + Math.random() * 15);
+        ctx.lineTo(x + w / 2, y + h + 28 + Math.random() * 15);
         ctx.lineTo(x + w - 12, y + h);
         ctx.fill();
     }
@@ -543,7 +595,7 @@ function spawnEnemy() {
     const roadMargin = 35;
     const laneWidth = canvas.width - roadMargin * 2 - 44;
     const randomX = roadMargin + Math.random() * laneWidth;
-    const colors = ["#e63946", "#f1faee", "#a8dadc", "#ffb703", "#8338ec"];
+    const colors = ["#ef4444", "#f8fafc", "#94a3b8", "#f59e0b", "#8b5cf6"];
     enemies.push({
         x: randomX,
         y: -100,
@@ -558,20 +610,17 @@ function gameLoop() {
     if (!gameRunning) return;
 
     const car = CARS[selectedCarIndex];
-    const currentSpeed = keys.nitro ? car.speed * 1.5 : car.speed;
+    const currentSpeed = keys.nitro ? car.speed * 1.45 : car.speed;
 
-    // تحديث الخلفية (الطريق)
-    ctx.fillStyle = "#2b2b2b";
+    ctx.fillStyle = "#262626";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // الجناب ديال الطريق
-    ctx.fillStyle = "#1e5631";
+    ctx.fillStyle = "#166534";
     ctx.fillRect(0, 0, 25, canvas.height);
     ctx.fillRect(canvas.width - 25, 0, 25, canvas.height);
 
-    // الخطوط المتقطعة
     roadOffset = (roadOffset + currentSpeed) % 60;
-    ctx.strokeStyle = "#fff";
+    ctx.strokeStyle = "#e5e7eb";
     ctx.lineWidth = 4;
     ctx.setLineDash([30, 30]);
     ctx.lineDashOffset = -roadOffset;
@@ -584,14 +633,12 @@ function gameLoop() {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // حركة اللاعب
     const moveStep = car.handling * 0.9;
     if (keys.left && player.x > 30) player.x -= moveStep;
     if (keys.right && player.x < canvas.width - 30 - player.width) player.x += moveStep;
 
     drawCar(player.x, player.y, player.width, player.height, car.color, true);
 
-    // حركة طوموبيلات الخصوم
     if (Math.random() < 0.03) spawnEnemy();
 
     for (let i = enemies.length - 1; i >= 0; i--) {
@@ -599,7 +646,6 @@ function gameLoop() {
         e.y += (currentSpeed - e.speed * 0.4);
         drawCar(e.x, e.y, e.width, e.height, e.color, false);
 
-        // التحقق من الاصطدام
         if (
             player.x < e.x + e.width - 6 &&
             player.x + player.width - 6 > e.x &&
@@ -616,17 +662,20 @@ function gameLoop() {
         }
     }
 
-    // تحديث السكور والصوت
     score += currentSpeed * 0.05;
+    const speedKmh = Math.floor(currentSpeed * 18);
+    const rpmDisplay = Math.floor(1500 + (currentSpeed / 25) * 6500);
+    
     document.getElementById('scoreVal').textContent = Math.floor(score);
-    document.getElementById('speedVal').textContent = Math.floor(currentSpeed * 18);
+    document.getElementById('speedVal').textContent = speedKmh;
+    document.getElementById('rpmVal').textContent = rpmDisplay;
 
-    sound.updateEngine(currentSpeed / 18, keys.nitro, car);
+    audio.updateRPM(currentSpeed / 22, keys.nitro, car);
 
     requestAnimationFrame(gameLoop);
 }
 
-// ================= 5. التحكم (تاتش + كلافيي) =================
+// ================= 5. التحكم =================
 document.getElementById('startBtn').onclick = startGame;
 document.getElementById('restartBtn').onclick = startGame;
 document.getElementById('backGarageBtn').onclick = () => {
@@ -634,32 +683,40 @@ document.getElementById('backGarageBtn').onclick = () => {
     document.getElementById('garageScreen').classList.remove('hidden');
 };
 
-// أزرار اللمس
 const bindTouch = (id, key) => {
     const btn = document.getElementById(id);
     btn.addEventListener('touchstart', (e) => { e.preventDefault(); keys[key] = true; });
-    btn.addEventListener('touchend', (e) => { e.preventDefault(); keys[key] = false; });
+    btn.addEventListener('touchend', (e) => { 
+        e.preventDefault(); 
+        if (key === 'nitro' && keys.nitro) audio.playTurboBlowOff();
+        keys[key] = false; 
+    });
     btn.addEventListener('mousedown', () => keys[key] = true);
-    btn.addEventListener('mouseup', () => keys[key] = false);
+    btn.addEventListener('mouseup', () => {
+        if (key === 'nitro' && keys.nitro) audio.playTurboBlowOff();
+        keys[key] = false;
+    });
 };
 bindTouch('btnLeft', 'left');
 bindTouch('btnRight', 'right');
 bindTouch('btnNitro', 'nitro');
 
-document.getElementById('btnHorn').addEventListener('touchstart', (e) => { e.preventDefault(); sound.playHorn(); });
-document.getElementById('btnHorn').addEventListener('mousedown', () => sound.playHorn());
+document.getElementById('btnHorn').addEventListener('touchstart', (e) => { e.preventDefault(); audio.playHorn(); });
+document.getElementById('btnHorn').addEventListener('mousedown', () => audio.playHorn());
 
-// أزرار الحاسوب
 window.addEventListener('keydown', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = true;
     if (e.key === 'ArrowRight' || e.key === 'd') keys.right = true;
     if (e.key === ' ' || e.key === 'ArrowUp') keys.nitro = true;
-    if (e.key === 'h' || e.key === 'H') sound.playHorn();
+    if (e.key === 'h' || e.key === 'H') audio.playHorn();
 });
 window.addEventListener('keyup', (e) => {
     if (e.key === 'ArrowLeft' || e.key === 'a') keys.left = false;
     if (e.key === 'ArrowRight' || e.key === 'd') keys.right = false;
-    if (e.key === ' ' || e.key === 'ArrowUp') keys.nitro = false;
+    if (e.key === ' ' || e.key === 'ArrowUp') {
+        if (keys.nitro) audio.playTurboBlowOff();
+        keys.nitro = false;
+    }
 });
 </script>
 </body>
